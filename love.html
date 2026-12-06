@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 عالم الحب 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #1a0011, #2d0a1f, #1a0011);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* Hearts Animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff6b9d, #ff4081, #ff6b9d, #ff80ab);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease infinite;
+            text-shadow: none;
+            margin-bottom: 10px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #ff80ab;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Love Counter */
+        .love-counter {
+            background: linear-gradient(135deg, rgba(255,64,129,0.15), rgba(255,107,157,0.08));
+            border: 1px solid rgba(255,64,129,0.3);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .love-counter h2 {
+            color: #ff4081;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .counter-display {
+            font-size: 2.5em;
+            color: #ff80ab;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .love-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .love-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .love-btn.primary {
+            background: linear-gradient(45deg, #ff4081, #ff6b9d);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255,64,129,0.4);
+        }
+
+        .love-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(255,64,129,0.6);
+        }
+
+        .love-btn.secondary {
+            background: rgba(255,64,129,0.15);
+            color: #ff80ab;
+            border: 1px solid rgba(255,64,129,0.3);
+        }
+
+        .love-btn.secondary:hover {
+            background: rgba(255,64,129,0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Love Quotes */
+        .quotes-section {
+            margin-bottom: 30px;
+        }
+
+        .quotes-section h2 {
+            color: #ff4081;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, rgba(255,64,129,0.12), rgba(255,107,157,0.06));
+            border: 1px solid rgba(255,64,129,0.25);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,64,129,0.5);
+            box-shadow: 0 10px 30px rgba(255,64,129,0.2);
+        }
+
+        .quote-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #ffd6e0;
+            margin-bottom: 10px;
+        }
+
+        .quote-author {
+            color: #ff80ab;
+            font-size: 1em;
+        }
+
+        /* Love Letter Section */
+        .letter-section {
+            background: linear-gradient(135deg, rgba(255,64,129,0.1), rgba(255,107,157,0.05));
+            border: 1px solid rgba(255,64,129,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .letter-section h2 {
+            color: #ff4081;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .letter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .letter-form input,
+        .letter-form textarea {
+            padding: 15px;
+            border: 1px solid rgba(255,64,129,0.3);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .letter-form input:focus,
+        .letter-form textarea:focus {
+            outline: none;
+            border-color: #ff4081;
+            box-shadow: 0 0 15px rgba(255,64,129,0.3);
+        }
+
+        .letter-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            margin-bottom: 30px;
+        }
+
+        .gallery-section h2 {
+            color: #ff4081;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255,64,129,0.2);
+        }
+
+        .gallery-item:nth-child(1) { background: linear-gradient(135deg, #ff6b9d33, #ff408122); }
+        .gallery-item:nth-child(2) { background: linear-gradient(135deg, #ff80ab33, #f5005722); }
+        .gallery-item:nth-child(3) { background: linear-gradient(135deg, #ff408133, #c5116222); }
+        .gallery-item:nth-child(4) { background: linear-gradient(135deg, #ff6b9d33, #e91e6322); }
+        .gallery-item:nth-child(5) { background: linear-gradient(135deg, #f5005733, #d5000022); }
+        .gallery-item:nth-child(6) { background: linear-gradient(135deg, #ff80ab33, #ff408122); }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 30px rgba(255,64,129,0.3);
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px;
+            color: #ff80ab;
+            opacity: 0.7;
+        }
+
+        .big-heart {
+            font-size: 5em;
+            display: block;
+            margin-bottom: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 16px;
+            animation: sparkleAnim 1s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes sparkleAnim {
+            0% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0) translateY(-50px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2em; }
+            .counter-display { font-size: 1.8em; }
+            .quote-text { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>💕 عالم الحب 💕</h1>
+        <p>حيث ينبض القلب بالعشق والأحلام</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Love Counter -->
+        <div class="love-counter">
+            <h2>💖 عداد الحب 💖</h2>
+            <p>اضغط على الزر لإرسال حبك</p>
+            <div class="counter-display" id="loveCount">0</div>
+            <p style="color: #ff80ab; opacity: 0.8;">قلبة حب مُرسلة</p>
+            <div class="love-buttons">
+                <button class="love-btn primary" onclick="sendLove()">💝 أرسل حب</button>
+                <button class="love-btn secondary" onclick="resetLove()">🔄 إعادة</button>
+            </div>
+        </div>
+
+        <!-- Love Quotes -->
+        <div class="quotes-section">
+            <h2>💌 عبارات حب 💌</h2>
+            <div class="quote-card">
+                <p class="quote-text">الحب هو أن تكون دائماً عاجزاً عن رفض طلب من تحب</p>
+                <p class="quote-author">— مجهول</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">أنت لست فقط من أحببت، بل أنت كل ما أحببت</p>
+                <p class="quote-author">— مجهول</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">الحب الحقيقي لا يسقط، إنه يرتفع دائماً</p>
+                <p class="quote-author">— مجهول</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">قلبك هو عالمي كامل، وكل تفصيلة فيه تستحق الاكتشاف</p>
+                <p class="quote-author">— مجهول</p>
+            </div>
+        </div>
+
+        <!-- Love Letter -->
+        <div class="letter-section">
+            <h2>✉️ اكتب رسالة حب ✉️</h2>
+            <div class="letter-form">
+                <input type="text" placeholder="اسم من تحب..." id="loverName">
+                <textarea placeholder="اكتب رسالتك الرومانسية هنا..." id="loveLetter"></textarea>
+                <button class="love-btn primary" onclick="saveLetter()" style="width: fit-content; margin: 0 auto;">💌 حفظ الرسالة</button>
+            </div>
+        </div>
+
+        <!-- Love Gallery -->
+        <div class="gallery-section">
+            <h2>🌹 ركن الرومانسية 🌹</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">💝</div>
+                <div class="gallery-item">🌹</div>
+                <div class="gallery-item">💑</div>
+                <div class="gallery-item">💋</div>
+                <div class="gallery-item">💍</div>
+                <div class="gallery-item">🦢</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span class="big-heart">❤️</span>
+        <p>صُنع بكل حب 💕</p>
+    </footer>
+
+    <script>
+        // Floating Hearts Animation
+        function createFloatingHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = ['❤️', '💕', '💖', '💗', '💓', '💘', '💝', '🌹', '✨'][Math.floor(Math.random() * 9)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            container.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 12000);
+        }
+
+        setInterval(createFloatingHeart, 500);
+
+        // Love Counter
+        let loveCount = parseInt(localStorage.getItem('loveCount') || '0');
+        document.getElementById('loveCount').textContent = loveCount;
+
+        function sendLove() {
+            loveCount++;
+            document.getElementById('loveCount').textContent = loveCount;
+            localStorage.setItem('loveCount', loveCount);
+            
+            // Create sparkle effect
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.textContent = ['❤️', '💕', '✨', '💖'][Math.floor(Math.random() * 4)];
+                    sparkle.style.left = (Math.random() * window.innerWidth) + 'px';
+                    sparkle.style.top = (Math.random() * window.innerHeight) + 'px';
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 1000);
+                }, i * 100);
+            }
+        }
+
+        function resetLove() {
+            loveCount = 0;
+            document.getElementById('loveCount').textContent = 0;
+            localStorage.setItem('loveCount', '0');
+        }
+
+        // Save Love Letter
+        function saveLetter() {
+            const name = document.getElementById('loverName').value;
+            const letter = document.getElementById('loveLetter').value;
+            
+            if (name && letter) {
+                let letters = JSON.parse(localStorage.getItem('loveLetters') || '[]');
+                letters.push({ name, letter, date: new Date().toLocaleDateString('ar') });
+                localStorage.setItem('loveLetters', JSON.stringify(letters));
+                alert('💌 تم حفظ رسالتك بنجاح!');
+                document.getElementById('loverName').value = '';
+                document.getElementById('loveLetter').value = '';
+            } else {
+                alert('💔 يرجى ملء جميع الحقول');
+            }
+        }
+
+        // Click sparkle effect
+        document.addEventListener('click', (e) => {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = '✨';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        });
+    </script>
+</body>
+</html>
